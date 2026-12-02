@@ -27,4 +27,9 @@ const desactivar = async (req, res) => {
   res.json({ success: true, message: 'Cancha desactivada', data: cancha });
 };
 
-module.exports = { crear, listar, obtener, actualizar, desactivar };
+const actualizarImagen = async (req, res) => {
+  const cancha = await canchaService.actualizarImagen(req.params.id, req.file);
+  res.json({ success: true, message: 'Foto actualizada', data: cancha });
+};
+
+module.exports = { crear, listar, obtener, actualizar, desactivar, actualizarImagen };
