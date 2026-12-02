@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LogoMarca } from './Logo';
 
 export default function Navbar() {
   const { usuario, cerrarSesion } = useAuth();
@@ -23,11 +24,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-interior">
         <Link to="/canchas" className="logo" aria-label="CanchaYa, ir al catálogo">
-          <svg viewBox="0 0 28 20" aria-hidden="true">
-            <rect x="1" y="1" width="26" height="18" rx="2" />
-            <line x1="14" y1="1" x2="14" y2="19" />
-            <circle cx="14" cy="10" r="4" />
-          </svg>
+          <LogoMarca size={36} borde="#063d29" />
           CanchaYa
         </Link>
         <nav className="navbar-menu">
