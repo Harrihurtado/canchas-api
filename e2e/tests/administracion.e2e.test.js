@@ -1,3 +1,6 @@
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { crearDriver } = require('../support/driver');
 const { crearCliente, unico } = require('../support/api');
 const config = require('../config');
@@ -85,6 +88,14 @@ describe('Panel de administración (HU-30)', () => {
       await admin.editarPrecio(nombre, 50000);
 
       expect(await admin.precioDe(nombre)).toContain('$ 50.000');
+    });
+
+    test('rechaza una foto que no es imagen sin enviarla a la API', async () => {
+      const archivo = path.join(os.tmpdir(), 'canchaya-no-es-imagen.txt');
+      fs.writeFileSync(archivo, 'esto no es una imagen');
+      await admin.abrir();
+      await admin.subirFoto(nombre, archivo);
+      expect(await admin.errorPanel()).toBe('La foto debe ser JPG, PNG o WEBP.');
     });
 
     test('desactiva la cancha y deja de aparecer en el catálogo', async () => {

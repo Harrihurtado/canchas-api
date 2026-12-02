@@ -30,6 +30,21 @@ describe('cliente HTTP (services/api)', () => {
     });
   });
 
+  test('un FormData se envía tal cual, sin Content-Type JSON', async () => {
+    tokenStorage.set('token-123');
+    fetch.mockResolvedValue(respuesta(200, { success: true }));
+    const datos = new FormData();
+    datos.append('imagen', new File(['x'], 'a.png', { type: 'image/png' }));
+
+    await request('/canchas/c1/imagen', { method: 'PATCH', body: datos, auth: true });
+
+    expect(fetch).toHaveBeenCalledWith('/api/canchas/c1/imagen', {
+      method: 'PATCH',
+      headers: { Authorization: 'Bearer token-123' },
+      body: datos,
+    });
+  });
+
   test('no envía Authorization en peticiones públicas aunque haya token', async () => {
     tokenStorage.set('token-123');
     fetch.mockResolvedValue(respuesta(200, {}));

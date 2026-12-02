@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReservaForm from '../components/ReservaForm';
 import Alert from '../components/Alert';
-import CourtArt from '../components/CourtArt';
+import CanchaImagen from '../components/CanchaImagen';
 import { obtenerCancha } from '../services/canchas.service';
 import { crearReserva } from '../services/reservas.service';
 import { DEPORTES, SUPERFICIES, formatoFecha, formatoPrecio } from '../utils/format';
@@ -42,7 +42,7 @@ export default function ReservarPage() {
       <div className="reservar-grid">
         <aside className="ficha">
           <div className="ficha-portada">
-            <CourtArt deporte={cancha.deporte} />
+            <CanchaImagen cancha={cancha} />
           </div>
           <div className="ficha-cuerpo">
             <span className="etiqueta">{DEPORTES[cancha.deporte]}</span>

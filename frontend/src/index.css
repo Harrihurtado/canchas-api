@@ -228,8 +228,14 @@ a { color: var(--cesped); font-weight: 600; }
 .panel-edicion h2 { margin-bottom: 20px; }
 .acciones { display: flex; justify-content: flex-end; gap: 10px; }
 .lista-admin { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.admin-cancha-fila { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto minmax(190px, auto); align-items: center; gap: 18px; background: var(--blanco); border-radius: 14px; padding: 12px 18px 12px 12px; box-shadow: var(--sombra); }
+.admin-cancha-fila { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto minmax(250px, auto); align-items: center; gap: 18px; background: var(--blanco); border-radius: 14px; padding: 12px 18px 12px 12px; box-shadow: var(--sombra); }
 .admin-miniatura { height: 58px; border-radius: 10px; overflow: hidden; }
+.cancha-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.btn-foto { position: relative; cursor: pointer; }
+.btn-foto.deshabilitado { opacity: 0.6; cursor: progress; }
+/* El input real queda invisible encima del botón: se puede usar con mouse y con teclado */
+.input-foto { position: absolute; inset: 0; opacity: 0; cursor: inherit; width: 100%; }
+.btn-foto:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 .admin-nombre { font: 700 1.3rem var(--fuente-titulo); }
 .admin-detalle { color: var(--tinta-suave); font-size: 0.92rem; }
 .admin-precio { font: 700 1.3rem var(--fuente-titulo); white-space: nowrap; }

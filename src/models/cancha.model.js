@@ -10,6 +10,11 @@ const canchaSchema = new mongoose.Schema(
     capacidad: { type: Number, required: [true, 'La capacidad es obligatoria'], min: 2 },
     ubicacion: { type: String, required: [true, 'La ubicación es obligatoria'], trim: true },
     activa: { type: Boolean, default: true },
+    // Foto de la cancha guardada en Cloudinary (url pública + id para poder reemplazarla)
+    imagen: {
+      type: new mongoose.Schema({ url: String, publicId: String }, { _id: false }),
+      default: undefined,
+    },
   },
   { timestamps: true, versionKey: false }
 );
