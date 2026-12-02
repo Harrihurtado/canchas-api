@@ -18,6 +18,9 @@ module.exports = (err, req, res, next) => {
     statusCode = 409;
     message = 'Ya existe un registro con esos datos';
     details = err.keyValue;
+  } else if (err.name === 'MulterError') {
+    statusCode = 400;
+    message = err.code === 'LIMIT_FILE_SIZE' ? 'La imagen no puede pesar más de 2 MB' : 'Solo se permite un archivo en el campo "imagen"';
   } else if (err.type === 'entity.parse.failed') {
     statusCode = 400;
     message = 'El cuerpo de la petición no es un JSON válido';

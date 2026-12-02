@@ -24,3 +24,13 @@ test.each([
   if (opciones === undefined) expect(request).toHaveBeenCalledWith(ruta);
   else expect(request).toHaveBeenCalledWith(ruta, opciones);
 });
+
+test('subirFotoCancha envía el archivo como FormData en el campo "imagen"', async () => {
+  const archivo = new File(['x'], 'cancha.png', { type: 'image/png' });
+  await canchas.subirFotoCancha('c1', archivo);
+  const [ruta, opciones] = request.mock.calls.at(-1);
+  expect(ruta).toBe('/canchas/c1/imagen');
+  expect(opciones).toMatchObject({ method: 'PATCH', auth: true });
+  expect(opciones.body).toBeInstanceOf(FormData);
+  expect(opciones.body.get('imagen')).toBe(archivo);
+});
