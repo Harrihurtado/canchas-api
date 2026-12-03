@@ -10,7 +10,9 @@ const errorHandler = require('./middlewares/errorHandler');
 const app = express();
 
 app.use(helmet());
-app.use(cors());
+// En producción solo se aceptan peticiones del frontend desplegado (CORS_ORIGIN). Sin la variable, se acepta cualquiera.
+const origenes = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()) : undefined;
+app.use(cors(origenes ? { origin: origenes } : undefined));
 app.use(express.json());
 if (config.nodeEnv === 'development') app.use(morgan('dev'));
 

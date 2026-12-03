@@ -23,6 +23,8 @@ class AdminCanchasPage extends BasePage {
     editar: By.css('.btn-editar'),
     desactivar: By.css('.btn-desactivar'),
     confirmarDesactivar: By.css('.btn-confirmar-desactivar'),
+    inputFoto: By.css('input.input-foto'),
+    errorPanel: By.id('admin-error'),
   };
 
   async abrir() {
@@ -71,6 +73,14 @@ class AdminCanchasPage extends BasePage {
     await this.esperarTexto(AdminCanchasPage.loc.mensaje, 'Desactivaste');
     await this.driver.wait(until.stalenessOf(fila), config.esperaMs, `${nombre} sigue en la lista`);
   }
+
+  // Selenium sube archivos escribiendo la ruta absoluta en el <input type="file">
+  async subirFoto(nombre, rutaArchivo) {
+    const fila = await this.buscar(AdminCanchasPage.loc.filaDe(nombre));
+    await fila.findElement(AdminCanchasPage.loc.inputFoto).sendKeys(rutaArchivo);
+  }
+
+  errorPanel() { return this.texto(AdminCanchasPage.loc.errorPanel); }
 
   descartar() { return this.clic(AdminCanchasPage.loc.descartar); }
   mensaje() { return this.texto(AdminCanchasPage.loc.mensaje); }

@@ -27,4 +27,11 @@ describe('<CanchaCard />', () => {
     const { container } = renderConRouter(<CanchaCard cancha={{ ...canchaEjemplo, deporte: 'baloncesto' }} />);
     expect(container.querySelector('svg.court')).toHaveClass('court-baloncesto');
   });
+
+  test('si la cancha tiene foto, la muestra en lugar del dibujo', () => {
+    const conFoto = { ...canchaEjemplo, imagen: { url: 'https://res.cloudinary.com/demo/bombonera.jpg' } };
+    const { container } = renderConRouter(<CanchaCard cancha={conFoto} />);
+    expect(screen.getByRole('img', { name: 'Foto de La Bombonera' })).toHaveAttribute('src', conFoto.imagen.url);
+    expect(container.querySelector('svg.court')).not.toBeInTheDocument();
+  });
 });
